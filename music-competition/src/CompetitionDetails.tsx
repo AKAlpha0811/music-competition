@@ -1,3 +1,4 @@
+import { Schedule } from "./Home";
 import { competition as c, cashPrizeTotal, resultPlaces } from "./data";
 
 export function ConfirmedDetails() {
@@ -134,32 +135,15 @@ export function CompetitionDetails() {
           </div>
         </section>
         <section className="panel">
-          <span className="tag">Draft · eligibility to be confirmed</span>
+          <span className="tag">Entry rules · eligibility to be confirmed</span>
           <h2 tabIndex={-1} id="Eligibility">
             Find your grade pool.
           </h2>
-          <div className="pool-list">
-            {c.pools.map((pool) => (
-              <span key={pool.name}>{pool.name}</span>
-            ))}
-          </div>
           <p>{c.audience}</p>
-          <dl className="details">
-            <div>
-              <dt>Timing</dt>
-              <dd>
-                {c.timing} — {c.timingStatus}
-                <br />
-                <small>Exact date: {c.date ?? "To be confirmed"}</small>
-              </dd>
-            </div>
-            <div>
-              <dt>Venue</dt>
-              <dd>{c.venue ?? "To be confirmed"}</dd>
-            </div>
-          </dl>
         </section>
       </div>
+      <h2>Confirmed competition dates</h2>
+      <Schedule />
       <ConfirmedDetails />
       <section className="section-space">
         <div className="section-line">

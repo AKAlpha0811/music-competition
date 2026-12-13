@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { competition as c, resultPlaces, type ProgrammeItem } from "./data";
 import { demoRepository } from "./demoRepository";
 import "./styles.css";
-import { Home } from "./Home";
+import { Home, Schedule } from "./Home";
 import { AwardSchedule, CompetitionDetails } from "./CompetitionDetails";
 
 const publicPages = [
@@ -326,12 +326,8 @@ function Registration() {
         </span>
       </div>
       <div className="registration-context">
-        <span className="eyebrow">Draft grade pools</span>
-        <div className="pool-list">
-          {c.pools.map((pool) => (
-            <span key={pool.name}>{pool.name}</span>
-          ))}
-        </div>
+        <span className="eyebrow">Confirmed competition dates</span>
+        <Schedule />
         <p>
           Equivalent grades across schools and mixed-grade group eligibility are
           to be confirmed. No pool is assigned by this demo.
@@ -645,10 +641,10 @@ function App() {
         {page === "Programme" && (
           <>
             <Heading eyebrow="On the stage" title="Performance order">
-              A first look at how the running order could appear. The official
-              programme will be shared once performances and event details are
-              confirmed.
+              Competition dates are confirmed by grade. Performance times and
+              the running order will follow.
             </Heading>
+            <Schedule />
             <div className="section-line">
               <h2>Sample programme</h2>
               <Tag>Fictional performances</Tag>

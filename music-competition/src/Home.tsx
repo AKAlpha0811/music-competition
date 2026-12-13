@@ -1,6 +1,20 @@
 import { RecordArt } from "./RecordArt";
 import { competition as c } from "./data";
 
+export function Schedule() {
+  return (
+    <section className="event-strip" aria-label="Confirmed competition dates by grade">
+      {c.pools.map(pool => (
+        <div key={pool.name}>
+          <span className="eyebrow">{pool.name}</span>
+          <strong>{pool.date}</strong>
+          <span>Venue: {pool.venue ?? "To be confirmed"}</span>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function Home({ announcement }: { announcement: string }) {
   return (
     <>
@@ -30,11 +44,12 @@ export function Home({ announcement }: { announcement: string }) {
           <div className="hero-note">
             <span className="status-dot" /> Entries not yet open{" "}
             <span className="hero-note-divider">/</span>{" "}
-            {c.date ?? "Dates to be confirmed"}
+            Competition dates confirmed
           </div>
         </div>
         <RecordArt />
       </section>
+      <Schedule />
       <section className="school-strip" aria-labelledby="schools-title">
         <div>
           <span className="eyebrow" id="schools-title">
@@ -72,25 +87,6 @@ export function Home({ announcement }: { announcement: string }) {
           </a>
         </div>
       </section>
-      <section className="event-strip" aria-label="Competition at a glance">
-        <div>
-          <span className="eyebrow">01 / When</span>
-          <strong>{c.timing}</strong>
-          <small>
-            {c.timingStatus} · {c.date ?? "exact date to be confirmed"}
-          </small>
-        </div>
-        <div>
-          <span className="eyebrow">02 / Where</span>
-          <strong>{c.venue ?? "To be confirmed"}</strong>
-          <small>{c.venue ? "Event venue" : "Venue details will follow"}</small>
-        </div>
-        <div>
-          <span className="eyebrow">03 / Your repertoire</span>
-          <strong>Free choice. Your expression.</strong>
-          <small>{c.repertoire}</small>
-        </div>
-      </section>
       <section className="home-lower">
         <div className="entry-invitation">
           <span className="eyebrow">Your next step</span>
@@ -120,8 +116,8 @@ export function Home({ announcement }: { announcement: string }) {
           </div>
           <span className="tag">Latest update</span>
           <h3>
-            A new name.
-            <br />A shared stage.
+            Dates confirmed.
+            <br />Venues to follow.
           </h3>
           <p className="preserve">{announcement}</p>
           <a className="text-link" href="#competition">

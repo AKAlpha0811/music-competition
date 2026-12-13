@@ -1,17 +1,15 @@
 export const competition = {
   name: 'Écho Music Competition', shortName: 'Écho', slogan: 'Ignite Your Spark',
   school: 'Raha International School', organiser: 'Academic Committee',
-  date: null as string | null, venue: null as string | null,
-  timing: 'Term 2 or later', timingStatus: 'Proposed',
-  audience: 'The draft uses Grade 1–5, Grade 6–9 and Grade 10–12 pools. Equivalent grades across schools and final entry conditions are to be confirmed. A mixed-grade group rule must be agreed before registration opens.',
+  audience: 'Equivalent grades across schools and final entry conditions are to be confirmed. A mixed-grade group rule must be agreed before registration opens.',
   participatingSchools: ['KCC', 'Gardens', 'GEMS American Academy'],
   repertoire: 'Free choice of piece — performers may choose their own song or instrumental work.',
   formats: ['Solo and group performances', 'Instrumental and vocal performances'],
   proposedMinutes: 4,
   pools: [
-    { name: 'Grade 1–5', awards: [0, 0, 0] },
-    { name: 'Grade 6–9', awards: [50, 0, 0] },
-    { name: 'Grade 10–12', awards: [50, 30, 20] },
+    { name: 'Grade 1–5', date: '25 March 2027', venue: null as string | null, awards: [0, 0, 0] },
+    { name: 'Grade 6–9', date: '26 March 2027', venue: null as string | null, awards: [50, 0, 0] },
+    { name: 'Grade 10–12', date: '2 April 2027', venue: null as string | null, awards: [50, 30, 20] },
   ],
   submissionDeadline: null as string | null,
   changeDeadline: null as string | null,
@@ -49,6 +47,6 @@ export const sampleEntries = [
   { id: 'DEMO-002', name: 'Sample Ensemble B', grade: 'Grade 8', school: 'Sample School B', mode: 'Group', type: 'Vocal', duration: '3:45' },
   { id: 'DEMO-003', name: 'Sample Solo C', grade: 'Grade 11', school: 'Sample School C', mode: 'Solo', type: 'Instrumental', duration: '2:50' },
 ];
-export const initialAnnouncement = 'Introducing Écho Music Competition. The format and rules draft is ready for school and Music staff review. Three grade pools are proposed, and the cash prize allocation is confirmed at AED 150 across all pools. KCC, Gardens and GEMS American Academy are confirmed as participating schools, and repertoire is free choice. Dates and final entry rules are to be confirmed. Entries are not open.';
+export const initialAnnouncement = 'Competition dates are confirmed for all three grade pools. Venues and performance times are to be confirmed. Entries are not open yet.';
 export const resultPlaces = ['1st place', '2nd place', '3rd place'];
 export const cashPrizeTotal = competition.pools.reduce((total, pool) => total + pool.awards.reduce((sum, amount) => sum + amount, 0), 0);

@@ -140,3 +140,37 @@ footer::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:no
  .footer-bottom{font-size:10px;gap:17px}
  .quiet-note{font-size:11px;line-height:1.8}
 }
+
+/* Vinyl sleeve and student guide */
+.hero .echo-art{border:0;aspect-ratio:1;isolation:isolate;background:radial-gradient(closest-side,#935add50,transparent 99%)}
+.echo-art::before{content:"";position:absolute;inset:8.93%;border-radius:50%;background:conic-gradient(from 50deg,#100c17,#452453 12%,#120f1e 21%,#19122a 39%,#736592 45%,#151121 51%,#131020 68%,#3a2452 79%,#db91b3 85%,#56437e 88%,#100c17);box-shadow:0 18px 42px #08021b55,0 0 65px #9754e13d;z-index:-1}
+.hero .resonance-art{position:absolute;inset:0;padding:0}
+.hero .hero-description{max-width:39ch;font-size:16px}
+.questions,.running{padding:50px 0;border-top:1px solid var(--line)}
+.questions h2{margin:18px 0 30px}
+.questions details{border-bottom:1px solid var(--line)}
+.questions summary{cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:clamp(17px,2vw,23px)}
+.questions summary::after{content:"+";color:var(--gold)}
+.questions details[open] summary::after{content:"−"}
+.questions p{max-width:65ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.jump button{color:var(--gold);border:1px solid var(--gold-dim);padding:10px 16px;min-height:46px;background:var(--bg);border-radius:24px}
+.jump button:hover{background:var(--button-bg);color:var(--button-text)}
+main :is(h2,input,select,textarea,[tabindex="-1"]){scroll-margin-top:135px}
+.meter,progress{display:block;width:100%;height:5px;background:var(--line);margin-top:9px;border:none;accent-color:var(--gold)}
+.meter span{display:block;background:var(--gold);height:100%}
+.form-intro .button{margin:10px 0 20px}
+.form-title{margin:16px 0 0;padding-top:24px;color:var(--gold);border-top:1px solid var(--line)}
+.running input{max-width:550px;margin:12px 0}
+.running ol{padding:0}
+.running li{display:grid;grid-template-columns:60px 2fr 1fr 1fr;align-items:center;gap:18px;color:var(--muted);padding:25px 0;border-block-start:1px solid var(--line);font-size:14px}
+.running h3,.running strong{color:var(--text);margin:0 0 6px}
+.running .order{font:32px Georgia,serif;color:var(--gold)}
+@media(max-width:800px){
+.running li{grid-template-columns:42px 1fr;gap:10px}
+.running li>*:not(:first-child){grid-column:2}
+.hero .echo-art{width:min(100%,350px);margin:auto}
+.hero .hero-description{font-size:15px}
+main table:has(.meter){min-width:0}
+main table:has(.meter) :is(td,th){padding:14px 7px;white-space:normal}
+}
